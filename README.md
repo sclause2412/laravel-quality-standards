@@ -68,6 +68,7 @@ Merge the relevant settings from these files with the files already present in t
 - `tests/Pest.php` — adapt the examples and helpers to the application's models and authorization.
 - `.env.example` — merge `ASSET_URL` if it is needed by the application.
 - `resources/css/app.css` — optional; merge only if its styles are needed.
+- `.gitignore` — add lines but do not remove any existing ones.
 
 The tests and Pest helpers in this repository include application-specific examples. Review and adapt them rather than copying assumptions about particular models or permissions.
 
