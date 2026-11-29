@@ -1,0 +1,46 @@
+{
+    "scripts": {
+        "lint": [
+            "@rector",
+            "@php artisan format:run"
+        ],
+        "lint:check": [
+            "@php artisan format:check"
+        ],
+        "rector": [
+            "rector"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@test:rector",
+            "@lint:check",
+            "@test:coverage",
+            "@test:type-coverage",
+            "@test:phpstan"
+        ],
+        "test:phpstan": [
+            "phpstan"
+        ],
+        "test:rector": [
+            "rector --dry-run"
+        ],
+        "test:unit": [
+            "pest --parallel"
+        ],
+        "test:type-coverage": [
+            "pest --type-coverage --min=100 --parallel"
+        ],
+        "test:coverage": [
+            "pest --coverage --min=100 --parallel"
+        ],
+        "ide-helper": [
+            "@php artisan ide-helper:generate",
+            "@php artisan ide-helper:meta",
+            "@php artisan ide-helper:models --nowrite"
+        ],
+        "post-update-cmd": [
+            "...",
+            "@ide-helper"
+        ]
+    }
+}
