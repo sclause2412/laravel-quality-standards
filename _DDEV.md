@@ -52,6 +52,22 @@ ddev exec node --version
 
 For Laravel projects where the `ddev artisan` wrapper is unavailable, use `ddev exec php artisan ...`. Never fall back to host `php artisan`.
 
+## Run coverage tests
+
+Coverage tests in DDEV require the PCOV PHP extension. Add the following entry to `.ddev/config.yaml`:
+
+```yaml
+webimage_extra_packages: ['php${DDEV_PHP_VERSION}-pcov']
+```
+
+In `.ddev/php/php.ini`, add the following setting. Create the file if it does not exist:
+
+```ini
+opcache.jit = disable
+```
+
+When using a coding assistant, it may install and configure PCOV before running coverage tests.
+
 ## When using a coding assistant
 
 Use `ddev composer`, `ddev npm`, and `ddev artisan` (or `ddev exec` where appropriate) for every relevant command. If a DDEV command fails, report and investigate that failure. Do not silently retry with `composer`, `npm`, `php`, or `php artisan` on the host.
