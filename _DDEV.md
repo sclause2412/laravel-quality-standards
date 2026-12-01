@@ -64,9 +64,60 @@ web_extra_exposed_ports:
     https_port: 5173
 ```
 
+Create `.ddev/vite.config.ddev.js` with the following content. Keep it inside `.ddev/` so the machine-specific configuration is not versioned:
+
+```javascript
+import baseConfig from '../vite.config.js';
+
+export default {
+    ...baseConfig,
+
+    server: {
+        ...baseConfig.server,
+
+        host: '0.0.0.0',
+        port: 5173,
+        strictPort: true,
+
+        origin: `${process.env.DDEV_PRIMARY_URL_WITHOUT_PORT}:5173`,
+
+        cors: {
+            origin: /https?:\/\/([A-Za-z0-9\-\.]+)?(\.ddev\.site)(?::\d+)?$/,
+        },
+    },
+};
+```
+
+To let `ddev npm run dev` automatically use this configuration, add this function to `~/.bashrc`:
+
+```bash
+ddev() {
+    if [[ "$1" == "npm" && "$2" == "run" && "$3" == "dev" && -f ".ddev/vite.config.ddev.js" ]]; then
+        command ddev npm run dev -- --config .ddev/vite.config.ddev.js
+    else
+        command ddev "$@"
+    fi
+}
+```
+
+Reload the shell configuration after saving:
+
+```bash
+source ~/.bashrc
+```
+
+Then, from the project root, start Vite with:
+
+```bash
+ddev npm run dev
+```
+
 ## Use Laravel Boost MCP
 
-Laravel Boost's MCP server runs `php artisan boost:mcp`. With DDEV, run it inside the web container. For GitHub Copilot in VS Code, `boost:install` normally creates `.vscode/mcp.json`; update its `laravel-boost` entry under `servers`:
+Laravel Boost's MCP server runs `php artisan boost:mcp`. With DDEV, run it inside the web container.
+First detect if the ddev is running on Windows in WSL - if so take the configuration for WSL specific settings below.
+
+For GitHub Copilot in VS Code, `boost:install` normally creates `.vscode/mcp.json`; update its `laravel-boost` entry under `servers`:
 
 ```json
 {
