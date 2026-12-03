@@ -2,6 +2,8 @@
 
 - Before working on a project task, read and follow the root
   `AI-INSTRUCTIONS.md`. Do not invent requirements or behavior.
+- If it marks the project as not specified, inform the user and follow its
+  specification process before implementing application features.
 - When using DDEV, read and follow the root `DDEV.md`. Its DDEV command
   requirements take precedence over host-command examples in `AGENTS.md`.
 - Follow `AGENTS.md` where it does not conflict with `AI-INSTRUCTIONS.md`

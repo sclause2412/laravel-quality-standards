@@ -8,9 +8,17 @@ The baseline focuses on PHP and Blade formatting, static analysis, testing, and 
 
 Create the Laravel application first, then ask the coding assistant to use this repository as a required specification. Replace the example URL with this repository's actual URL:
 
-> I have created a new Laravel project. Use the requirements and files in `https://github.com/sclause2412/laravel-quality-standards` as a **mandatory baseline**. Before running any project commands, check whether `.ddev/config.yaml` exists in the project root. If it does, read `_DDEV.md`, copy it to the project as `DDEV.md`, and use DDEV for every Composer, npm, PHP, and Artisan command from the start. If it does not, do not copy `_DDEV.md` and use the project's normal commands. Read the complete `README.md` and all other applicable Markdown files. Apply the linting, static-analysis, and testing setup; use the model and migration stubs; and make ULIDs the default primary keys for all models, including the `User` model and `users` table. Copy `_README.md`, `_CONTRIBUTING.md`, and `_SECURITY.md` to the new project as `README.md`, `CONTRIBUTING.md`, and `SECURITY.md`, preserving their contents and changing only project-specific details that must be accurate. Do not replace these files with AI-specific instructions. Merge configuration into the new project without overwriting existing project-specific settings or dependencies. Adapt the examples and dependencies to the project's Laravel and PHP versions. Run the required lint and test commands and fix failures before finishing.
+> I have created a new Laravel project. Use the requirements and files in `https://github.com/sclause2412/laravel-quality-standards` as a **mandatory baseline**. Before running any project commands, check whether `.ddev/config.yaml` exists in the project root. If it does, read `_DDEV.md`, copy it to the project as `DDEV.md`, and use DDEV for every Composer, npm, PHP, and Artisan command from the start. If it does not, do not copy `_DDEV.md` and use the project's normal commands. Read the complete `README.md` and all other applicable Markdown files. Apply the linting, static-analysis, and testing setup; use the model and migration stubs to make ULIDs the default primary keys for new application models and tables. Among models and tables predefined by Laravel, its starter kits, or packages, convert ONLY the `User` model and `users` table to ULID primary keys. Preserve all other predefined primary keys, especially those of the `passkeys` table, while adapting foreign keys that reference `users` to its ULID type. Copy `_README.md`, `_CONTRIBUTING.md`, and `_SECURITY.md` to the new project as `README.md`, `CONTRIBUTING.md`, and `SECURITY.md`, and copy `_docs/` into `docs/`, preserving their contents and changing only project-specific details that must be accurate. Keep the project README short and focused on purpose, features, and documentation links; keep development and deployment instructions in `docs/`. Do not replace these files with AI-specific instructions. Merge configuration into the new project without overwriting existing project-specific settings or dependencies. Adapt the examples and dependencies to the project's Laravel and PHP versions. Run the required lint and test commands and fix failures before finishing.
 
 The instructions and setup described here are mandatory requirements, not optional suggestions.
+
+### AI-assisted project specification
+
+For projects using AI-assisted development, copy `AI-INSTRUCTIONS.md` to the target project root if it does not already exist. Merge `.github/copilot-instructions.md` into the target project's file without overwriting existing project-specific instructions.
+
+`AI-INSTRUCTIONS.md` is intentionally a placeholder: this baseline cannot specify the target application's behavior. Before implementing application features, the assistant must tell the user that the project is not yet specified and offer to guide them through creating a detailed specification in that file. The user may also provide an existing specification. The assistant must obtain explicit approval before marking the specification approved and implementing features.
+
+Preserve any existing specification; clarify gaps with the user instead of replacing it with the placeholder. Explicitly requested documentation and technical-baseline work may proceed as described in `AI-INSTRUCTIONS.md`, without inventing application behavior.
 
 ### DDEV detection during setup
 
@@ -74,9 +82,11 @@ The tests and Pest helpers in this repository include application-specific examp
 
 ### ULID primary keys
 
-Use `stubs/model.stub` and `stubs/migration.create.stub` as the project's Laravel stubs. The model stub adds `HasUlids`, and the create-migration stub defines a ULID primary key.
+Use `stubs/model.stub` and `stubs/migration.create.stub` as the project's Laravel stubs for new application models and tables. The model stub adds `HasUlids`, and the create-migration stub defines a ULID primary key.
 
-The `User` model and users-table migration must use ULIDs as well. Update foreign keys that reference ULID-backed models and check relationships, factories, seeders, route binding, and tests for assumptions that IDs are integers.
+Among models and tables predefined by Laravel, its starter kits, or packages, ONLY the `User` model and `users` table must be converted to ULID primary keys. Preserve the original primary-key types and identifier-generation behavior of all other predefined models and tables. In particular, do not convert the `passkeys` table's primary key or its model to ULIDs; its internal implementation relies on the original identifiers. Do not apply the ULID stubs retroactively to these predefined models or tables.
+
+Foreign keys that reference ULID-backed models must still use matching types, including references to `users` in otherwise unchanged predefined tables. This does not require changing those tables' own primary keys. Check relationships, factories, seeders, route binding, and tests for assumptions that user IDs are integers.
 
 ## Install dependencies
 
@@ -113,7 +123,11 @@ Copy these files to the new project, preserving their content and making only th
 - `_README.md` to `README.md`
 - `_CONTRIBUTING.md` to `CONTRIBUTING.md`
 - `_SECURITY.md` to `SECURITY.md`
+- `_docs/development.md` to `docs/development.md`
+- `_docs/deployment.md` to `docs/deployment.md`
 
-They are intended to be usable project documentation, not replaced with AI instructions. Update facts such as the project name, stack, environment, routes, deployment, repository workflow, and security contact where necessary.
+They are intended to be usable project documentation, not replaced with AI instructions. Replace template placeholders with accurate project details before publishing, including the project description, features, repository URL, supported versions, and private security contact. Update the stack, environment, deployment, and repository workflow where necessary.
+
+Keep the project's `README.md` short and informative for GitHub visitors: describe its purpose, main features, and technology, and link to further documentation. Do not include development or deployment instructions in it. Keep those details in `docs/development.md` and `docs/deployment.md`, and keep contribution workflow details in `CONTRIBUTING.md`. Merge the documentation into any existing `docs/` directory without overwriting unrelated content, and preserve working relative links.
 
 Copy `_DDEV.md` to `DDEV.md` **only** when the target project's root contains `.ddev/config.yaml`. Do not copy it to projects that do not use DDEV.

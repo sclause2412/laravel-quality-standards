@@ -1,10 +1,14 @@
-# DDEV Development
+# Development with DDEV
 
-Use this guide for Laravel projects that run with DDEV.
+This guide covers the DDEV-specific setup and commands for this project. See the [development guide](docs/development.md) for the application setup and quality checks, and [Contributing](CONTRIBUTING.md) for the contribution workflow.
 
-These instructions apply to both people and coding assistants. In a DDEV project, Composer, npm, PHP, and Artisan commands must run inside the DDEV environment. Do not run them directly on the host, even if host versions are installed.
+## Command Rules
 
-These rules take precedence over plain `composer`, `npm`, `php`, or `php artisan` examples in the project's other documentation.
+These rules apply to contributors and coding assistants and take precedence over plain `composer`, `npm`, `php`, or `php artisan` examples in the project's other documentation:
+
+- Run every Composer, npm, PHP, and Artisan command inside DDEV, even if host versions are installed.
+- If a DDEV command fails, report and investigate the failure. Never retry it with the host runtime.
+- File edits and Git commands can run normally on the host.
 
 ## Start the project
 
@@ -115,7 +119,7 @@ ddev npm run dev
 ## Use Laravel Boost MCP
 
 Laravel Boost's MCP server runs `php artisan boost:mcp`. With DDEV, run it inside the web container.
-First detect if the ddev is running on Windows in WSL - if so take the configuration for WSL specific settings below.
+If the MCP client runs on Windows while DDEV runs in WSL, use the WSL-specific configuration below.
 
 For GitHub Copilot in VS Code, `boost:install` normally creates `.vscode/mcp.json`; update its `laravel-boost` entry under `servers`:
 
@@ -183,9 +187,3 @@ opcache.jit = disable
 ```
 
 When using a coding assistant, it may install and configure PCOV before running coverage tests.
-
-## When using a coding assistant
-
-Use `ddev composer`, `ddev npm`, and `ddev artisan` (or `ddev exec` where appropriate) for every relevant command. If a DDEV command fails, report and investigate that failure. Do not silently retry with `composer`, `npm`, `php`, or `php artisan` on the host.
-
-File edits and Git commands can be performed normally on the host; commands that execute the project's PHP or Node.js runtime must use DDEV.
