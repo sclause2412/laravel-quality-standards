@@ -95,7 +95,7 @@ Install the development tools and helpers used by this baseline:
 The commands below are for projects that do not use DDEV. In a DDEV project, use the corresponding commands from `_DDEV.md` instead.
 
 ```bash
-composer require --dev barryvdh/laravel-ide-helper calebdw/larastan-livewire driftingly/rector-laravel fruitcake/laravel-debugbar larastan/larastan peckphp/peck pestphp/pest-plugin-type-coverage phpstan/phpstan
+composer require --dev barryvdh/laravel-ide-helper calebdw/larastan-livewire driftingly/rector-laravel fruitcake/laravel-debugbar larastan/larastan pestphp/pest-plugin-type-coverage phpstan/phpstan
 npm install --save-dev autoprefixer @shufo/prettier-plugin-blade prettier
 ```
 
