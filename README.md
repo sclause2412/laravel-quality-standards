@@ -14,7 +14,7 @@ The instructions and setup described here are mandatory requirements, not option
 
 ### AI-assisted project specification
 
-For projects using AI-assisted development, copy `AI-INSTRUCTIONS.md` to the target project root if it does not already exist. Merge `.github/copilot-instructions.md` into the target project's file without overwriting existing project-specific instructions.
+For projects using AI-assisted development, copy `AI-INSTRUCTIONS.md` to the target project root if it does not already exist. Merge `.github/copilot-instructions.md` into the target project's file without overwriting existing project-specific instructions. If using Kilo copy the file `kilo.json` too.
 
 `AI-INSTRUCTIONS.md` is intentionally a placeholder: this baseline cannot specify the target application's behavior. Before implementing application features, the assistant must tell the user that the project is not yet specified and offer to guide them through creating a detailed specification in that file. The user may also provide an existing specification. The assistant must obtain explicit approval before marking the specification approved and implementing features.
 
@@ -48,7 +48,7 @@ For the configuration this baseline is designed around, select:
 - Boost features: All
 - Third-party features: All
 - Integrations: None
-- AI agents: GitHub Copilot
+- AI agents: GitHub Copilot or Claude Code (if using Kilo)
 
 These are setup recommendations; adapt them when the application has different requirements.
 
