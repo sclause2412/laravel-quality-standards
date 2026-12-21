@@ -10,11 +10,15 @@ See [Contributing](../CONTRIBUTING.md) for the issue and pull request workflow, 
 - SQLite (default) or another supported Laravel database
 - A coverage driver for coverage checks: Xdebug on the host, or PCOV with DDEV
 
-The application uses Laravel 13, Livewire 4, Flux UI, Tailwind CSS 4 with Vite, and Pest 4.
+The application uses Laravel 13, Livewire 4, Flux UI, Tailwind CSS 4 with Vite, and Pest 5.
 
 ## Choose Your Environment
 
-Before running any setup or verification command, check whether `.ddev/config.yaml` exists in the project root.
+Before running any setup or verification command, check directly in the
+project filesystem whether `.ddev/config.yaml` exists in the project root
+(for example, with `test -f .ddev/config.yaml`). Do not use Git tracking,
+status, or search results for this check: `.ddev/` may be ignored by Git and
+still contain a valid local DDEV configuration.
 
 - If it exists, read the root `DDEV.md`, start DDEV, and use its wrappers for every Composer, npm, PHP, and Artisan command below. Do not run these commands directly on the host.
 - Otherwise, use the commands below with your local runtime.
@@ -35,7 +39,7 @@ composer install
 npm ci
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate --seed
 ```
 
 Configure `.env` for your local environment before running migrations. Typical values include:
